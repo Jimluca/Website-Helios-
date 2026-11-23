@@ -3745,3 +3745,37 @@
         animation: none;
     }
 }
+
+/* ---------- Studiekeuzetest (app/studiekeuzetest) ---------- */
+/* De test van Helios in de modus "pagina", onder de vaste menubalk. De test brengt zijn eigen opmaak mee. */
+
+.sk-page {
+    padding: 112px 0 64px;
+}
+
+.sk-wrap {
+    box-sizing: border-box;
+    max-width: 1120px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.sk-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .sk-page {
+        padding-top: 96px;
+    }
+
+    .sk-wrap {
+        padding: 0;
+    }
+}

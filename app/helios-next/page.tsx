@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import NextVisual, { EducationArt } from "@/components/next/NextArt";
 import Icon from "@/components/site/Icon";
 import { Accent, CheckList, CtaBand, Eyebrow, IconBadge, SecondaryButton, TestButton } from "@/components/site/PageBits";
-import { StudiekeuzetestEmbed } from "@/components/StudiekeuzetestButton";
 
 const TITLE = "Helios Next: de gratis studiekeuzetest – Helios";
 const DESCRIPTION =
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 // Helios Next: de gratis studiekeuze, vanuit de studiekiezer (leerling of student). De test op deze pagina is de echte
-// Studiekeuzetest van Helios (StudiekeuzetestEmbed, de sleutel van de organisatie Helios); wat hier staat, klopt met de
+// Studiekeuzetest van Helios (de knoppen gaan naar /studiekeuzetest, met de sleutel van de organisatie Helios); wat hier staat, klopt met de
 // instellingen van die test (55 uitspraken, uitslag direct en zonder account, alle niveaus in Nederland en België,
 // filters, favorieten, later verder). Zelfde bouwstenen als Helios Coach en Connect (PageBits, "cn-" in app/pages.css).
 
@@ -277,7 +276,6 @@ export default function HeliosNextPage() {
         ]}
       />
 
-      <StudiekeuzetestEmbed />
     </main>
   );
 }

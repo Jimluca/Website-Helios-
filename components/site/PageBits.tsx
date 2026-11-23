@@ -21,7 +21,7 @@ export function PrimaryButton({ href, children, arrow = true }: { href: string; 
   );
 }
 
-/** Opent de gratis Studiekeuzetest over het hele scherm (de pagina moet StudiekeuzetestEmbed bevatten). */
+/** Knop naar de gratis Studiekeuzetest op /studiekeuzetest. */
 export function TestButton({ children }: { children: ReactNode }) {
   return (
     <StudiekeuzetestButton className="pg-btn pg-btn-primary">

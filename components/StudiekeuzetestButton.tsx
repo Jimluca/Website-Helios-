@@ -1,34 +1,41 @@
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { APP_URL, SIGNUP_URL } from "@/lib/app-links";
+import StudiekeuzetestClose from "./StudiekeuzetestClose";
 
-// "Maak de gratis studiekeuzetest": de knop opent de Studiekeuzetest van Helios over het hele scherm, net als op de
-// website van een school (de code "Achter een knop" met mode="verborgen" en een eigen knop met data-helios-studiekeuzetest).
+// De Studiekeuzetest van Helios staat op een eigen pagina: /studiekeuzetest (app/studiekeuzetest). Zo heeft de test een
+// echt adres (voor flyers, QR-codes en delen) en brengt "vorige" in de browser je terug naar de pagina met de knop.
 // De publieke sleutel (pk_…) komt uit Helios: Admin → Organisaties → organisatie → Studiekeuzetest op website → API
 // aanmaken, met helioscareer.nl en www.helioscareer.nl als websites. De sleutel is openbaar (hij staat in de pagina) en
 // werkt alleen op die websites; de standaard hieronder is die van de organisatie Helios op app.helioscareer.nl.
 // NEXT_PUBLIC_STUDIEKEUZETEST_KEY (in Coolify een build-variabele) gaat voor, bijvoorbeeld voor een test-Helios.
-// Zolang het script nog niet geladen is, gaat de knop naar aanmelden.
 const KEY = (process.env.NEXT_PUBLIC_STUDIEKEUZETEST_KEY || "pk_qsmuspe4dtsfm48illeqxgggt4c6f5po").trim();
-const HAS_KEY = /^pk_[a-z0-9]+$/i.test(KEY);
+export const HAS_KEY = /^pk_[a-z0-9]+$/i.test(KEY);
 
+// Adres van de test op deze site. Zonder geldige sleutel gaan de knoppen naar aanmelden in het platform.
+export const STUDIEKEUZETEST_PATH = "/studiekeuzetest";
+
+/** Knop of link naar de gratis Studiekeuzetest. Bewust een gewone link (geen next/link): dan laadt de testpagina vers
+ *  en klopt document.referrer, zodat "Test sluiten" weet naar welke pagina terug (zie StudiekeuzetestClose). */
 export default function StudiekeuzetestButton({ className, children }: { className: string; children: ReactNode }) {
   return (
-    <a className={className} href={SIGNUP_URL} {...(HAS_KEY ? { "data-helios-studiekeuzetest": "" } : {})}>
+    <a className={className} href={HAS_KEY ? STUDIEKEUZETEST_PATH : SIGNUP_URL}>
       {children}
     </a>
   );
 }
 
-// Het element van de test en het script. Staat los van de knop, direct in de pagina: het venster van de test zit in dit
-// element, en binnen de hero (z-index 1) zou de vaste menubalk van de site eroverheen vallen. In de modus "verborgen"
-// toont het element zelf niets.
+// De test zelf, in de modus "pagina": het element toont de test direct in de pagina (geen venster eroverheen).
+// "key" is in React een gereserveerd woord, dus het element staat er als HTML in.
 export function StudiekeuzetestEmbed() {
   if (!HAS_KEY) return null;
   return (
     <>
-      {/* "key" is in React een gereserveerd woord, dus het element staat er als HTML in. */}
-      <div dangerouslySetInnerHTML={{ __html: `<helios-studiekeuzetest key="${KEY}" mode="verborgen"></helios-studiekeuzetest>` }} />
+      <div
+        id="studiekeuzetest"
+        dangerouslySetInnerHTML={{ __html: `<helios-studiekeuzetest key="${KEY}" mode="pagina"></helios-studiekeuzetest>` }}
+      />
+      <StudiekeuzetestClose />
       <Script src={`${APP_URL}/embed/v1/studiekeuzetest.js`} strategy="afterInteractive" />
     </>
   );

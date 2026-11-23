@@ -3,7 +3,7 @@ import { BrandArt, EducationsArt, LeadArt, RadiusArt } from "@/components/connec
 import ConnectVisual from "@/components/connect/ConnectVisual";
 import Icon from "@/components/site/Icon";
 import { Accent, CheckList, CtaBand, Eyebrow, IconBadge, PrimaryButton } from "@/components/site/PageBits";
-import StudiekeuzetestButton, { StudiekeuzetestEmbed } from "@/components/StudiekeuzetestButton";
+import StudiekeuzetestButton from "@/components/StudiekeuzetestButton";
 import { CONNECT_DEMO_URL, CONTACT_URL } from "@/lib/app-links";
 
 const TITLE = "Helios Connect: de studiekeuzetest op je eigen website – Helios";
@@ -490,7 +490,6 @@ export default function HeliosConnectPage() {
         ]}
       />
 
-      <StudiekeuzetestEmbed />
     </main>
   );
 }
