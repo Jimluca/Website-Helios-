@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 // Helios Next: de gratis studiekeuze, vanuit de studiekiezer (leerling of student). De test op deze pagina is de echte
 // Studiekeuzetest van Helios (de knoppen gaan naar /studiekeuzetest, met de sleutel van de organisatie Helios); wat hier staat, klopt met de
-// instellingen van die test (55 uitspraken, uitslag direct en zonder account, alle niveaus in Nederland en België,
+// instellingen van die test (60 uitspraken, uitslag direct en zonder account, alle niveaus in Nederland en België,
 // filters, favorieten, later verder). Zelfde bouwstenen als Helios Coach en Connect (PageBits, "cn-" in app/pages.css).
 
 const HERO_CHECKS = [
@@ -27,7 +27,7 @@ const HERO_CHECKS = [
 const STEPS = [
   {
     icon: "clipboard",
-    title: "Beantwoord 55 uitspraken",
+    title: "Beantwoord 60 uitspraken",
     text: "Over wat je leuk vindt en waar je goed in bent. Onder elke uitspraak staat een korte uitleg. Er zijn geen goede of foute antwoorden.",
   },
   {
@@ -118,7 +118,7 @@ export default function HeliosNextPage() {
               <br /> <Accent>past bij jou?</Accent>
             </h1>
             <p className="pg-lead">
-              Doe gratis de studiekeuzetest van Helios. Je beantwoordt 55 korte uitspraken over wat je leuk vindt en waar je goed in bent. Daarna zie je
+              Doe gratis de studiekeuzetest van Helios. Je beantwoordt 60 korte uitspraken over wat je leuk vindt en waar je goed in bent. Daarna zie je
               meteen welke opleidingen bij je passen, van mbo tot universiteit, in Nederland en België.
             </p>
             <div className="pg-actions">
@@ -263,7 +263,7 @@ export default function HeliosNextPage() {
         }
         text={
           <>
-            Beantwoord 55 korte uitspraken en zie meteen welke opleidingen bij je passen.
+            Beantwoord 60 korte uitspraken en zie meteen welke opleidingen bij je passen.
             <br /> Gratis, zonder account en ook op je telefoon.
           </>
         }

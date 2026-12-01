@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AboutArt from "@/components/over-ons/AboutArt";
+import AboutCards from "@/components/over-ons/AboutCards";
 import { Accent, CtaBand, Eyebrow, IconBadge, PrimaryButton, SecondaryButton } from "@/components/site/PageBits";
 import { CONTACT_URL, DEMO_URL } from "@/lib/app-links";
 
@@ -44,7 +44,7 @@ export default function OverOnsPage() {
   return (
     <main className="pg">
       {/* Hero */}
-      <section className="pg-hero about-hero">
+      <section className="pg-hero">
         <div className="pg-wrap pg-hero-grid">
           <div className="pg-hero-copy">
             <Eyebrow>Over Helios</Eyebrow>
@@ -72,7 +72,7 @@ export default function OverOnsPage() {
               ))}
             </ul>
           </div>
-          <AboutArt />
+          <AboutCards />
         </div>
       </section>
 

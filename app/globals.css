@@ -3792,7 +3792,6 @@ a:hover {
 .pro-new,
 .lob-check,
 .pg-arrow-btn,
-.about-card-arrow,
 .hdr-mobile-login,
 .product-btn,
 .how-step.is-active,
@@ -3855,8 +3854,7 @@ a:hover {
 .ft-demo-icon,
 .pg-icon,
 .lob-check,
-.pg-arrow-btn,
-.about-card-arrow {
+.pg-arrow-btn {
     --tint: #6639EC;
     background:
         radial-gradient(120% 75% at 50% 0%, rgb(255 255 255 / .8) 0%, rgb(255 255 255 / 0) 62%),
@@ -3959,8 +3957,7 @@ a:hover {
 :root[data-theme='dark'] .ft-demo-icon,
 :root[data-theme='dark'] .pg-icon,
 :root[data-theme='dark'] .lob-check,
-:root[data-theme='dark'] .pg-arrow-btn,
-:root[data-theme='dark'] .about-card-arrow {
+:root[data-theme='dark'] .pg-arrow-btn {
     background:
         radial-gradient(120% 75% at 50% 0%, rgb(255 255 255 / .18) 0%, rgb(255 255 255 / 0) 62%),
         linear-gradient(180deg, color-mix(in srgb, var(--tint) 22%, transparent), color-mix(in srgb, var(--tint) 38%, transparent));
@@ -4365,5 +4362,57 @@ body::after {
     .ft-social {
         left: auto;
         right: calc(var(--u) * 72);
+    }
+}
+
+/* ---------- Studie API test (app/studie-api-test): de Studiekeuzetest zoals op de website van een school ---------- */
+.sat {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 170px 24px 120px;
+    font-family: var(--font-inter), sans-serif;
+}
+
+.sat-title {
+    margin: 0 0 14px;
+    font-family: var(--font-inter-tight), sans-serif;
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--heading);
+}
+
+.sat-intro {
+    margin: 0 0 32px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-intro);
+}
+
+.sat-embed {
+    min-height: 56px;
+}
+
+.sat-note {
+    margin: 28px 0 0;
+    font-size: 14px;
+    color: var(--d-muted, #6B6E87);
+}
+
+.sat-note code {
+    font-size: 13px;
+}
+
+/* Een extra menu-item (Studie API test) alleen in de balk als er ruimte is; dan staan de items iets dichter op
+   elkaar, zodat Inloggen en Aanmelden binnen de balk blijven. */
+@media (max-width: 1439px) {
+    .hdr-link.is-wide-only {
+        display: none;
+    }
+}
+
+@media (min-width: 1440px) {
+    .hdr-list .hdr-link {
+        padding: 0 13px;
     }
 }
