@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/site/Icon";
 import LevelFilter from "./LevelFilter";
+import ProgrammeDetail from "./ProgrammeDetail";
 import { load, plain, setQuery, type Sector, type SectorResult } from "./data";
 
 const MAX_SECTORS = 3;
@@ -17,6 +18,8 @@ export default function SectorSearch() {
   const [failed, setFailed] = useState(false);
   const [level, setLevel] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
+  const [programme, setProgramme] = useState<number | null>(null);
+  const closeProgramme = useCallback(() => setProgramme(null), []);
   const pending = useRef<AbortController | null>(null);
 
   // Een nieuwe keuze: het adres bijwerken en de opleidingen ophalen die bij al die sectoren horen.
@@ -142,12 +145,20 @@ export default function SectorSearch() {
                 </h3>
                 <ul className="zk-list">
                   {l.programmes.map((p) => (
-                    <li key={p.name} className="zk-item">
-                      <span className="zk-item-name">{p.name}</span>
-                      <span className="zk-item-meta">
-                        <Icon name="school" size={15} stroke={2} />
-                        {p.schools} {p.schools === 1 ? "school" : "scholen"}
-                      </span>
+                    <li key={p.id}>
+                      <button type="button" className="zk-item" onClick={() => setProgramme(p.id)}>
+                        <span className="zk-item-name">{p.name}</span>
+                        <span className="zk-item-meta">
+                          <Icon name="school" size={15} stroke={2} />
+                          <span>
+                            {p.schoolNames.join(", ")}
+                            {p.schools > p.schoolNames.length && ` en ${p.schools - p.schoolNames.length} andere`}
+                          </span>
+                        </span>
+                        <span className="zk-item-more" aria-hidden="true">
+                          <Icon name="chevron" size={18} stroke={2.2} />
+                        </span>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -157,6 +168,7 @@ export default function SectorSearch() {
           </>
         )}
       </div>
+      {programme !== null && <ProgrammeDetail key={programme} id={programme} onClose={closeProgramme} />}
     </div>
   );
 }

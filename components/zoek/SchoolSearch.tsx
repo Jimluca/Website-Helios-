@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Icon from "@/components/site/Icon";
 import LevelFilter from "./LevelFilter";
+import ProgrammeDetail from "./ProgrammeDetail";
 import { load, plain, setQuery, type School, type SchoolDetail } from "./data";
 
 const MAX_SUGGESTIONS = 8;
@@ -17,6 +18,8 @@ export default function SchoolSearch() {
   const [detail, setDetail] = useState<SchoolDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [level, setLevel] = useState<string | null>(null);
+  const [programme, setProgramme] = useState<number | null>(null);
+  const closeProgramme = useCallback(() => setProgramme(null), []);
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -187,17 +190,22 @@ export default function SchoolSearch() {
                 </h3>
                 <ul className="zk-list">
                   {l.programmes.map((p) => (
-                    <li key={p.name} className="zk-item">
-                      <span className="zk-item-name">{p.name}</span>
-                      {p.forms.length > 0 && (
-                        <span className="zk-tags">
-                          {p.forms.map((f) => (
-                            <span key={f} className="zk-tag">
-                              {f}
-                            </span>
-                          ))}
+                    <li key={p.id}>
+                      <button type="button" className="zk-item" onClick={() => setProgramme(p.id)}>
+                        <span className="zk-item-name">{p.name}</span>
+                        {p.forms.length > 0 && (
+                          <span className="zk-tags">
+                            {p.forms.map((f) => (
+                              <span key={f} className="zk-tag">
+                                {f}
+                              </span>
+                            ))}
+                          </span>
+                        )}
+                        <span className="zk-item-more" aria-hidden="true">
+                          <Icon name="chevron" size={18} stroke={2.2} />
                         </span>
-                      )}
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -207,6 +215,7 @@ export default function SchoolSearch() {
           </>
         )}
       </div>
+      {programme !== null && <ProgrammeDetail key={programme} id={programme} school={detail?.school.id} onClose={closeProgramme} />}
     </div>
   );
 }

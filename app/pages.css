@@ -4294,3 +4294,298 @@
         font-size: 14px;
     }
 }
+
+/* Een opleiding is een knop: hij opent de details (ProgrammeDetail). */
+button.zk-item {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding-right: 42px;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .2s, transform .2s var(--ease), box-shadow .2s;
+}
+
+button.zk-item:hover {
+    border-color: color-mix(in srgb, #6639EC 30%, #FFFFFF);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -16px rgb(60 40 160 / .45);
+}
+
+button.zk-item:focus-visible {
+    outline: 2px solid #6639EC;
+    outline-offset: 2px;
+}
+
+.zk-item-more {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    color: var(--d-link, #6639EC);
+    opacity: .55;
+    transition: opacity .2s, translate .2s var(--ease);
+}
+
+button.zk-item:hover .zk-item-more {
+    opacity: 1;
+    translate: 3px -50%;
+}
+
+.zk-item-meta {
+    align-items: flex-start;
+    line-height: 1.4;
+}
+
+.zk-item-meta svg {
+    flex: none;
+    margin-top: 2px;
+}
+
+/* Detailpaneel */
+.zk-drawer-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    justify-content: flex-end;
+    background: rgb(16 12 40 / .32);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    animation: zk-fade .25s var(--ease);
+}
+
+.zk-drawer {
+    position: relative;
+    box-sizing: border-box;
+    width: min(560px, 100%);
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 34px clamp(20px, 3vw, 36px) 40px;
+    background: var(--d-card, #FFFFFF);
+    border-left: 1px solid rgb(40 24 120 / .08);
+    box-shadow: -30px 0 60px -30px rgb(40 24 120 / .35);
+    animation: zk-slide .35s var(--ease);
+}
+
+@keyframes zk-fade {
+    from { opacity: 0; }
+}
+
+@keyframes zk-slide {
+    from { translate: 40px 0; opacity: 0; }
+}
+
+.zk-drawer-close {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, #6639EC 14%, #FFFFFF);
+    background:
+        radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, rgb(255 255 255 / 0) 60%),
+        rgb(255 255 255 / .6);
+    color: var(--heading);
+    cursor: pointer;
+}
+
+.zk-drawer-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.zk-drawer-close:focus-visible {
+    outline: 2px solid #6639EC;
+    outline-offset: 2px;
+}
+
+.zk-drawer-level {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--d-link, #4B2BF0);
+}
+
+.zk-drawer-title {
+    margin: 0 48px 12px 0;
+    font-family: var(--font-inter-tight), sans-serif;
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--heading);
+}
+
+.zk-drawer-part {
+    margin-top: 26px;
+}
+
+.zk-drawer-part h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--heading);
+}
+
+.zk-drawer-part p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--d-text, #3A3D57);
+}
+
+.zk-drawer-part .zk-muted {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.zk-professions {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.zk-professions li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--d-page-2, #FBFAFF);
+    border: 1px solid var(--d-line, #EEECF8);
+    color: var(--heading);
+}
+
+.zk-tag.is-opportunity {
+    flex: none;
+    background: rgb(22 163 74 / .12);
+    color: #15803D;
+}
+
+.zk-salary-value {
+    font-family: var(--font-inter-tight), sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--heading) !important;
+}
+
+.zk-salary-value .zk-muted {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.zk-offers {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.zk-offers li {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--d-line, #EEECF8);
+}
+
+.zk-offers li.is-current {
+    border-color: color-mix(in srgb, #6639EC 40%, #FFFFFF);
+    background: var(--d-tint-1, #F6F3FF);
+}
+
+.zk-offer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+}
+
+.zk-offer-school {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.zk-offer-school svg {
+    color: var(--d-link, #6639EC);
+}
+
+.zk-offer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--d-link, #4B2BF0);
+    text-decoration: none;
+}
+
+.zk-offer-link:hover {
+    text-decoration: underline;
+}
+
+.zk-offer-meta {
+    margin-top: 4px !important;
+    font-size: 13.5px;
+    color: var(--d-muted, #6A6B95) !important;
+}
+
+:root[data-theme='dark'] .zk-drawer {
+    border-left-color: rgb(255 255 255 / .08);
+}
+
+:root[data-theme='dark'] .zk-drawer-close {
+    border-color: rgb(255 255 255 / .14);
+    background: rgb(255 255 255 / .05);
+    color: #F3F1FF;
+}
+
+:root[data-theme='dark'] .zk-drawer-wrap {
+    background: rgb(4 2 14 / .55);
+}
+
+:root[data-theme='dark'] .zk-tag.is-opportunity {
+    background: rgb(74 222 128 / .14);
+    color: #86EFAC;
+}
+
+:root[data-theme='dark'] button.zk-item:hover {
+    border-color: rgb(255 255 255 / .2);
+}
+
+@media (max-width: 699px) {
+    .zk-drawer {
+        width: 100%;
+        padding-top: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zk-drawer,
+    .zk-drawer-wrap {
+        animation: none;
+    }
+
+    button.zk-item:hover {
+        transform: none;
+    }
+}
