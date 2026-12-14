@@ -15,6 +15,9 @@ export const ORDER_URL = `${APP_URL}/bestellen`;
 // (POST /api/contact); het e-mailadres staat er als alternatief bij.
 export const CONTACT_EMAIL = "info@helioscareer.nl";
 export const CONTACT_API = `${APP_URL}/api/contact`;
+
+// Zoek per school en Zoek per sector: de scholen, hun opleidingen en de opleidingen per sector (openbaar).
+export const EDUCATIONS_API = `${APP_URL}/api/opleidingen`;
 export const CONTACT_TOPICS = { demo: "Demo aanvragen", info: "Meer informatie", offerte: "Offerte", vraag: "Een vraag" } as const;
 export type ContactTopic = keyof typeof CONTACT_TOPICS;
 

@@ -3816,3 +3816,481 @@
         padding: 0;
     }
 }
+
+/* ---------- Zoek per school en Zoek per sector (components/zoek) ----------
+   Een glazen kaart met het zoekveld of de sectoren; de opleidingen per niveau eronder. Knoppen en labels in het
+   paarse glas van de site; in het donker zonder schaduw. */
+.zk-hero {
+    padding-bottom: 8px;
+}
+
+.zk-section {
+    padding-top: 28px;
+}
+
+.zk-card {
+    box-sizing: border-box;
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 28px;
+    border: 1px solid rgb(40 24 120 / .07);
+    background:
+        radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / .9) 0%, rgb(255 255 255 / 0) 70%),
+        var(--d-card, #FFFFFF);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 3px 8px -4px rgb(20 10 60 / .05), 0 30px 60px -34px rgb(60 40 160 / .3);
+}
+
+.zk-label {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.zk-muted {
+    color: var(--d-muted, #6A6B95);
+    font-weight: 400;
+}
+
+.zk-error {
+    margin: 12px 0 0;
+    color: #C2185B;
+}
+
+/* Zoekveld met suggesties */
+.zk-search {
+    position: relative;
+}
+
+.zk-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 62px;
+    padding: 0 20px;
+    border-radius: 18px;
+    border: 1px solid color-mix(in srgb, #6639EC 18%, #FFFFFF);
+    background:
+        radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / .95) 0%, rgb(255 255 255 / 0) 60%),
+        rgb(255 255 255 / .6);
+    box-shadow: inset 0 1px 1px #FFFFFF, 0 10px 24px -16px rgb(60 40 160 / .4);
+    color: var(--d-link, #4B2BF0);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.zk-field:focus-within {
+    border-color: #6639EC;
+    box-shadow: inset 0 1px 1px #FFFFFF, 0 0 0 4px rgb(102 57 236 / .14), 0 10px 24px -16px rgb(60 40 160 / .4);
+}
+
+.zk-field input,
+.zk-filter input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 17px;
+    color: var(--heading);
+}
+
+.zk-field input::placeholder,
+.zk-filter input::placeholder {
+    color: var(--d-muted, #8A8BAE);
+}
+
+.zk-suggest {
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: 18px;
+    border: 1px solid rgb(40 24 120 / .08);
+    background: var(--d-card, #FFFFFF);
+    box-shadow: 0 24px 48px -20px rgb(40 24 120 / .35);
+}
+
+.zk-suggest li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.zk-suggest li.is-active {
+    background: var(--d-tint-2, #F1ECFF);
+}
+
+.zk-suggest-name {
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.zk-suggest-places {
+    flex: none;
+    font-size: 13.5px;
+    color: var(--d-muted, #6A6B95);
+}
+
+.zk-empty-inline {
+    margin: 12px 4px 0;
+    color: var(--d-muted, #6A6B95);
+}
+
+/* De gekozen school */
+.zk-result {
+    scroll-margin-top: 110px;
+}
+
+.zk-result:not(:empty) {
+    margin-top: 28px;
+}
+
+.zk-school {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--d-line, #ECEAF8);
+}
+
+.zk-school-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / .32);
+    background:
+        radial-gradient(120% 80% at 50% -10%, rgb(255 255 255 / .42) 0%, rgb(255 255 255 / 0) 58%),
+        linear-gradient(180deg, color-mix(in srgb, #5B2EE0 80%, #FFFFFF), #5B2EE0);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / .6), 0 12px 24px -12px rgb(91 46 224 / .6);
+    color: #FFFFFF;
+}
+
+.zk-school-text {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.zk-school-name {
+    margin: 0;
+    font-family: var(--font-inter-tight), sans-serif;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--heading);
+}
+
+.zk-school-meta {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    color: var(--d-muted, #6A6B95);
+}
+
+.zk-school-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--d-link, #4B2BF0);
+    text-decoration: none;
+}
+
+.zk-school-link:hover {
+    text-decoration: underline;
+}
+
+/* Knoppen: niveaus en sectoren */
+.zk-levels,
+.zk-sectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 4px;
+}
+
+.zk-sectors {
+    margin-top: 4px;
+}
+
+.zk-sectors-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.zk-clear {
+    border: 0;
+    background: none;
+    padding: 4px 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--d-link, #4B2BF0);
+    cursor: pointer;
+}
+
+.zk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, #6639EC 14%, #FFFFFF);
+    background:
+        radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, rgb(255 255 255 / 0) 60%),
+        rgb(255 255 255 / .6);
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -6px rgb(60 40 160 / .35);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--d-text, #3A3D57);
+    cursor: pointer;
+    transition: color .2s, border-color .2s, transform .2s var(--ease);
+}
+
+.zk-chip:hover:not(:disabled) {
+    color: var(--d-link, #4B2BF0);
+    border-color: color-mix(in srgb, #6639EC 30%, #FFFFFF);
+    transform: translateY(-1px);
+}
+
+.zk-chip:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.zk-chip.is-on,
+.zk-chip.is-on:hover:not(:disabled) {
+    border-color: rgb(255 255 255 / .3);
+    background:
+        radial-gradient(120% 80% at 50% -10%, rgb(255 255 255 / .42) 0%, rgb(255 255 255 / 0) 58%),
+        linear-gradient(180deg, color-mix(in srgb, #5B2EE0 80%, #FFFFFF), #5B2EE0);
+    color: #FFFFFF;
+}
+
+.zk-chip:focus-visible,
+.zk-clear:focus-visible,
+.zk-school-link:focus-visible {
+    outline: 2px solid #6639EC;
+    outline-offset: 2px;
+}
+
+.zk-chip-count {
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: .7;
+}
+
+/* Opleidingen per niveau */
+.zk-result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+.zk-result-title {
+    margin: 0;
+    font-family: var(--font-inter-tight), sans-serif;
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--heading);
+}
+
+.zk-result-title .zk-muted {
+    font-family: var(--font-inter), sans-serif;
+    font-size: .72em;
+    letter-spacing: 0;
+}
+
+.zk-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--d-line, #E6E3F8);
+    background: var(--d-card, #FFFFFF);
+    color: var(--d-muted, #6A6B95);
+}
+
+.zk-filter input {
+    font-size: 15px;
+}
+
+.zk-suggestions {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: var(--d-tint-1, #F6F3FF);
+    color: var(--d-text, #3A3D57);
+}
+
+.zk-suggestions p {
+    margin: 0;
+}
+
+.zk-suggestions .zk-levels {
+    margin: 12px 0 0;
+}
+
+.zk-group {
+    margin-top: 26px;
+}
+
+.zk-group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--d-link, #4B2BF0);
+}
+
+.zk-group-count {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--d-tint-2, #EFEAFF);
+    font-size: 12px;
+}
+
+.zk-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.zk-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--d-line, #EEECF8);
+    background: var(--d-page-2, #FBFAFF);
+}
+
+.zk-item-name {
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--heading);
+}
+
+.zk-item-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--d-muted, #6A6B95);
+}
+
+.zk-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.zk-tag {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--d-tint-2, #EFEAFF);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--d-link, #4B2BF0);
+}
+
+/* Naar de Studiekeuzetest */
+.zk-next-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+}
+
+.zk-next .pg-lead {
+    margin-top: 10px;
+}
+
+/* Donker: glas zonder schaduw */
+:root[data-theme='dark'] .zk-card {
+    border-color: rgb(255 255 255 / .08);
+    background: var(--d-card);
+}
+
+:root[data-theme='dark'] .zk-field,
+:root[data-theme='dark'] .zk-chip {
+    border-color: rgb(255 255 255 / .14);
+    background:
+        radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / .12) 0%, rgb(255 255 255 / 0) 60%),
+        rgb(255 255 255 / .05);
+    color: #F3F1FF;
+}
+
+:root[data-theme='dark'] .zk-field:focus-within {
+    border-color: #8F6EFF;
+}
+
+:root[data-theme='dark'] .zk-chip.is-on,
+:root[data-theme='dark'] .zk-chip.is-on:hover:not(:disabled) {
+    border-color: rgb(255 255 255 / .22);
+    background:
+        radial-gradient(120% 80% at 50% -10%, rgb(255 255 255 / .3) 0%, rgb(255 255 255 / 0) 58%),
+        linear-gradient(180deg, color-mix(in srgb, #5B2EE0 85%, #FFFFFF), #5B2EE0);
+}
+
+:root[data-theme='dark'] .zk-suggest {
+    border-color: rgb(255 255 255 / .1);
+}
+
+:root[data-theme='dark'] .zk-school-icon {
+    border-color: rgb(255 255 255 / .22);
+}
+
+:root[data-theme='dark'] .zk-error {
+    color: #FF8FB8;
+}
+
+@media (max-width: 699px) {
+    .zk-field {
+        height: 56px;
+    }
+
+    .zk-suggest-places {
+        display: none;
+    }
+
+    .zk-chip {
+        min-height: 36px;
+        padding: 0 13px;
+        font-size: 14px;
+    }
+}

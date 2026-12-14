@@ -1,14 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import HeroVisual from "./HeroVisual";
 import StudiekeuzetestButton from "./StudiekeuzetestButton";
-import { SIGNUP_URL } from "@/lib/app-links";
 
-// Drie snelle ingangen onder de knoppen: functies van de app, dus via aanmelden.
+// Drie snelle ingangen onder de knoppen, zonder account: zoeken per school en per sector, en de testen.
 const TOOLS: { title: string; body: string; href: string; color: string; bg: string; icon: ReactNode }[] = [
   {
     title: "Zoek per school",
     body: "Ontdek opleidingen binnen een organisatie",
-    href: SIGNUP_URL,
+    href: "/zoek-per-school",
     color: "#4A1FC9",
     bg: "#EDE7FF",
     icon: (
@@ -23,7 +22,7 @@ const TOOLS: { title: string; body: string; href: string; color: string; bg: str
   {
     title: "Zoek per sector",
     body: "Ontdek welke opleidingen bij favoriete sectoren passen",
-    href: SIGNUP_URL,
+    href: "/zoek-per-sector",
     color: "#7B5CF0",
     bg: "#F2EEFF",
     icon: (
@@ -36,7 +35,7 @@ const TOOLS: { title: string; body: string; href: string; color: string; bg: str
   {
     title: "Populaire testen",
     body: "Bekijk de testen die het meest gemaakt worden",
-    href: SIGNUP_URL,
+    href: "/studiekeuzetest#testen",
     color: "#8F74F5",
     bg: "#F5F2FF",
     icon: (
