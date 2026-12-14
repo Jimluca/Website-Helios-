@@ -107,7 +107,7 @@ export type TestName = (typeof TESTS)[number]["name"];
 export type Test = (typeof TESTS)[number];
 
 export const STUDY_TESTS = {
-  name: "Studiekeuzetest, Studieswiper en RIASEC (studie)",
+  name: "Studiekeuzetest en RIASEC (studie)",
   what: "Welke opleidingen passen bij je?",
   benefit: "Een lijst met opleidingen in vo, mbo, hbo en wo die passen bij je interesses. Gratis in elk Onderwijs-pakket.",
 };
@@ -245,7 +245,7 @@ export const PLANS: Record<Segment, Plan> = {
     extras: { extraTest: [135, 135, 135, 135, 135], functional: [0, 0, 0, 0, 0], skills: [350, 350, 350, 350, 350], professional: 100 },
     freeTests: [],
     excludedTests: ["Functionele mogelijkheden"], // niet te koop voor Onderwijs
-    included: ["1 decaan of loopbaanbegeleider", "Studiekeuzetest, Studieswiper en RIASEC (studie) gratis", "Rapportage en Beroepenfilter"],
+    included: ["1 decaan of loopbaanbegeleider", "Studiekeuzetest en RIASEC (studie) gratis", "Rapportage en Beroepenfilter"],
   },
 };
 

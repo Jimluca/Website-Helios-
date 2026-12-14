@@ -3,7 +3,7 @@ import HeroVisual from "./HeroVisual";
 import StudiekeuzetestButton from "./StudiekeuzetestButton";
 import { SIGNUP_URL } from "@/lib/app-links";
 
-// Vier snelle ingangen onder de knoppen: functies van de app, dus via aanmelden.
+// Drie snelle ingangen onder de knoppen: functies van de app, dus via aanmelden.
 const TOOLS: { title: string; body: string; href: string; color: string; bg: string; icon: ReactNode }[] = [
   {
     title: "Zoek per school",
@@ -17,21 +17,6 @@ const TOOLS: { title: string; body: string; href: string; color: string; bg: str
         <path d="M5 21V9l7-5 7 5v12" />
         <path d="M9 21v-6h6v6" />
         <path d="M10 10h4" />
-      </>
-    ),
-  },
-  {
-    title: "Opleidingen swiper",
-    body: "Swipe door opleidingen die bij jou passen",
-    href: SIGNUP_URL,
-    color: "#6639EC",
-    bg: "#EFEAFF",
-    icon: (
-      <>
-        <rect x="7" y="3" width="10" height="15" rx="2" />
-        <path d="M4 6v9a2 2 0 0 0 1 1.7" />
-        <path d="M20 6v9a2 2 0 0 1-1 1.7" />
-        <path d="m9 21 3-2 3 2" />
       </>
     ),
   },

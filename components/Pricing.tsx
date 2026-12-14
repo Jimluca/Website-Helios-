@@ -630,7 +630,7 @@ export default function Pricing() {
                 {CONTENTS[chosen.id].map((n) => (
                   <li key={n}><Check />{n}{plan.freeTests.includes(n) ? " (gratis)" : ""}</li>
                 ))}
-                {segment === "onderwijs" && <li><Check />Studiekeuzetest, Studieswiper en RIASEC (studie) gratis</li>}
+                {segment === "onderwijs" && <li><Check />Studiekeuzetest en RIASEC (studie) gratis</li>}
               </ul>
               {chosen.custom && extras.length === 0 && (
                 <p className={s.dEmpty}>Je hebt nog geen testen gekozen. Kies hieronder welke testen je wilt.</p>

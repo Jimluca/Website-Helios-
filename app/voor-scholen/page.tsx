@@ -34,7 +34,7 @@ const PRODUCTS = [
     icon: "cap",
     title: "Helios Next",
     sub: ["Oriëntatie op opleidingen", "en vervolgonderwijs."],
-    items: ["Opleidingen swiper", "Zoek per school", "Filter op sector"],
+    items: ["Studiekeuzetest", "Zoek per school", "Filter op sector"],
     href: "/helios-next",
     link: "Bekijk Helios Next",
   },

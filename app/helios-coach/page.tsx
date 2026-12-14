@@ -31,7 +31,7 @@ const AUDIENCES = [
     who: "Decaan",
     title: "Kiezen voor profiel, opleiding en beroep",
     points: [
-      "Studiekeuzetest, Studieswiper en RIASEC voor studie, gratis in elk onderwijspakket",
+      "Studiekeuzetest en RIASEC voor studie, gratis in elk onderwijspakket",
       "Profielkeuze voor vmbo, havo en vwo bij de Beroepentest",
       "Opleidingen met niveau, school, leervorm, afstand en startmomenten",
     ],
@@ -82,7 +82,6 @@ const TEST_GROUPS = [
     title: "Studie",
     tests: [
       ["Studiekeuzetest", "Welke opleidingen passen bij je interesses"],
-      ["Studieswiper", "Swipe door foto's en ontdek welke sectoren je liggen"],
       ["RIASEC voor studie", "Je interessecode, met foto's, vakken of verhalen"],
       ["Studiehouding", "Hoe je leert en studeert: aanpak, motivatie en zelfvertrouwen"],
     ],
@@ -93,7 +92,7 @@ const TEST_GROUPS = [
     tests: [
       ["Beroepentest", "Passende beroepen, met sectoren en profielkeuze"],
       ["RIASEC voor werk", "Je interessecode en de beroepen die erbij passen"],
-      ["Skills en Skillswiper", "Wat je kunt, en welke beroepen dat vragen"],
+      ["Skills", "Wat je kunt, en welke beroepen dat vragen"],
     ],
   },
   {
@@ -200,7 +199,7 @@ const FAQ = [
   },
   {
     q: "Kunnen cliënten de testen op hun telefoon maken?",
-    a: "Ja. De omgeving van de cliënt werkt op de telefoon, en de swipers zijn juist gemaakt om te swipen.",
+    a: "Ja. De omgeving van de cliënt en alle testen werken op de telefoon.",
   },
 ];
 
@@ -302,8 +301,7 @@ export default function HeliosCoachPage() {
             De juiste test <Accent>voor elke vraag.</Accent>
           </h2>
           <p className="pg-lead is-center">
-            Voor studiekeuze, beroepskeuze en loopbaan. Alle teksten in begrijpelijke taal, en de swipers en de RIASEC zijn ook met het toetsenbord te
-            doen.
+            Voor studiekeuze, beroepskeuze en loopbaan. Alle teksten in begrijpelijke taal, en de RIASEC is ook met het toetsenbord te doen.
           </p>
           <div className="co-tests">
             {TEST_GROUPS.map((g) => (

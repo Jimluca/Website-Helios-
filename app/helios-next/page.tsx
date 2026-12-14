@@ -69,7 +69,7 @@ const OTHERS = [
   {
     icon: "school",
     title: "Voor scholen en decanen",
-    text: "Met Helios Coach zet je de Studiekeuzetest, de Studieswiper en RIASEC voor studie klaar voor je leerlingen, en bespreek je de uitslag samen.",
+    text: "Met Helios Coach zet je de Studiekeuzetest en RIASEC voor studie klaar voor je leerlingen, en bespreek je de uitslag samen.",
     href: "/helios-coach",
     link: "Bekijk Helios Coach",
   },
@@ -101,7 +101,7 @@ const FAQ = [
   },
   {
     q: "Kan ik ook andere testen doen?",
-    a: "Ja, via je school of je loopbaanbegeleider. Die kan je uitnodigen voor meer testen in Helios, zoals de Studieswiper of de Beroepentest.",
+    a: "Ja, via je school of je loopbaanbegeleider. Die kan je uitnodigen voor meer testen in Helios, zoals de Beroepentest of RIASEC.",
   },
 ];
 
