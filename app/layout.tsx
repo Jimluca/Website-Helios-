@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ConsentManager from "@/components/consent/ConsentManager";
+import ThemeBridge from "@/components/ThemeBridge";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { SITE_URL } from "@/lib/app-links";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <ConsentManager />
+        <ThemeBridge />
       </body>
     </html>
   );
