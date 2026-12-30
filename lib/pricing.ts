@@ -42,8 +42,8 @@ export const TESTS = [
     kind: "extra",
   },
   {
-    name: "RIASEC (werk)",
-    what: "Foto’s, vakken en verhalen: jouw interessecode.",
+    name: "Holland-model (werk)",
+    what: "Kies foto’s die je aanspreken en ontdek je Holland-code.",
     benefit: "Je ziet welk soort werk je aanspreekt, ook als je nog niet weet welke beroepen er allemaal zijn.",
     kind: "extra",
   },
@@ -107,7 +107,7 @@ export type TestName = (typeof TESTS)[number]["name"];
 export type Test = (typeof TESTS)[number];
 
 export const STUDY_TESTS = {
-  name: "Studiekeuzetest en RIASEC (studie)",
+  name: "Studiekeuzetest en Holland-model (studie)",
   what: "Welke opleidingen passen bij je?",
   benefit: "Een lijst met opleidingen in vo, mbo, hbo en wo die passen bij je interesses. Gratis in elk Onderwijs-pakket.",
 };
@@ -116,10 +116,10 @@ export const testByName = (name: string) => TESTS.find((t) => t.name === name);
 
 // Welke test in welk pakket zit (pakket-id → testnamen).
 export const CONTENTS: Record<string, readonly TestName[]> = {
-  basis: ["Beroepentest", "RIASEC (werk)", "Loopbaankompas", "Functionele mogelijkheden"],
-  loopbaan: ["Beroepentest", "RIASEC (werk)", "Loopbaankompas", "Competentiescan", "Persoonlijkheidstest (Big Five)", "Functionele mogelijkheden"],
+  basis: ["Beroepentest", "Holland-model (werk)", "Loopbaankompas", "Functionele mogelijkheden"],
+  loopbaan: ["Beroepentest", "Holland-model (werk)", "Loopbaankompas", "Competentiescan", "Persoonlijkheidstest (Big Five)", "Functionele mogelijkheden"],
   "compleet-lr": TESTS.map((t) => t.name),
-  start: ["Beroepentest", "RIASEC (werk)", "Werkhouding (leren)"],
+  start: ["Beroepentest", "Holland-model (werk)", "Werkhouding (leren)"],
   "compleet-o": TESTS.map((t) => t.name).filter((n) => n !== "Functionele mogelijkheden"),
   "eigen-lr": ["Functionele mogelijkheden"],
   "skills-lr": ["Skills", "Functionele mogelijkheden"],
@@ -146,7 +146,7 @@ export const PLANS: Record<Segment, Plan> = {
         name: "Basis",
         pitch: "De basis voor elk loopbaangesprek: interesses, beroepen en wat iemand belangrijk vindt.",
         prices: [215, 440, 700, 1290, 1635],
-        highlights: ["Beroepentest", "RIASEC (werk)", "Loopbaankompas"],
+        highlights: ["Beroepentest", "Holland-model (werk)", "Loopbaankompas"],
       },
       {
         id: "loopbaan",
@@ -217,7 +217,7 @@ export const PLANS: Record<Segment, Plan> = {
         name: "Start",
         pitch: "Alles voor een goede start met loopbaanoriëntatie, met de Studiekeuzetest gratis erbij.",
         prices: [360, 415, 470, 485, 510],
-        highlights: ["Beroepentest", "RIASEC (werk)", "Werkhouding (leren)"],
+        highlights: ["Beroepentest", "Holland-model (werk)", "Werkhouding (leren)"],
         popular: true,
       },
       {
@@ -245,7 +245,7 @@ export const PLANS: Record<Segment, Plan> = {
     extras: { extraTest: [135, 135, 135, 135, 135], functional: [0, 0, 0, 0, 0], skills: [350, 350, 350, 350, 350], professional: 100 },
     freeTests: [],
     excludedTests: ["Functionele mogelijkheden"], // niet te koop voor Onderwijs
-    included: ["1 decaan of loopbaanbegeleider", "Studiekeuzetest en RIASEC (studie) gratis", "Rapportage en Beroepenfilter"],
+    included: ["1 decaan of loopbaanbegeleider", "Studiekeuzetest en Holland-model (studie) gratis", "Rapportage en Beroepenfilter"],
   },
 };
 

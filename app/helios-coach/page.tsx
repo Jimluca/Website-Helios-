@@ -31,7 +31,7 @@ const AUDIENCES = [
     who: "Decaan",
     title: "Kiezen voor profiel, opleiding en beroep",
     points: [
-      "Studiekeuzetest en RIASEC voor studie, gratis in elk onderwijspakket",
+      "Studiekeuzetest en het Holland-model voor studie, gratis in elk onderwijspakket",
       "Profielkeuze voor vmbo, havo en vwo bij de Beroepentest",
       "Opleidingen met niveau, school, leervorm, afstand en startmomenten",
     ],
@@ -82,7 +82,7 @@ const TEST_GROUPS = [
     title: "Studie",
     tests: [
       ["Studiekeuzetest", "Welke opleidingen passen bij je interesses"],
-      ["RIASEC voor studie", "Je interessecode, met foto's, vakken of verhalen"],
+      ["Holland-model voor studie", "Kies foto's die je aanspreken en zie welke opleidingen erbij passen"],
       ["Studiehouding", "Hoe je leert en studeert: aanpak, motivatie en zelfvertrouwen"],
     ],
   },
@@ -91,7 +91,7 @@ const TEST_GROUPS = [
     title: "Beroep",
     tests: [
       ["Beroepentest", "Passende beroepen, met sectoren en profielkeuze"],
-      ["RIASEC voor werk", "Je interessecode en de beroepen die erbij passen"],
+      ["Holland-model voor werk", "Kies foto's die je aanspreken en zie welke beroepen erbij passen"],
       ["Skills", "Wat je kunt, en welke beroepen dat vragen"],
     ],
   },
@@ -301,7 +301,7 @@ export default function HeliosCoachPage() {
             De juiste test <Accent>voor elke vraag.</Accent>
           </h2>
           <p className="pg-lead is-center">
-            Voor studiekeuze, beroepskeuze en loopbaan. Alle teksten in begrijpelijke taal, en de RIASEC is ook met het toetsenbord te doen.
+            Voor studiekeuze, beroepskeuze en loopbaan. Alle teksten in begrijpelijke taal, en het Holland-model is ook met het toetsenbord te doen.
           </p>
           <div className="co-tests">
             {TEST_GROUPS.map((g) => (
