@@ -5,7 +5,7 @@ import { APP_URL } from "@/lib/app-links";
 import { THEME_KEY } from "./ThemeToggle";
 
 // Licht of donker van deze site gaat mee naar de Studiekeuzetest en naar het platform:
-// - De Studiekeuzetest (<helios-studiekeuzetest>) krijgt het attribuut theme="dark" of "light" en wisselt mee als je
+// - De Studiekeuzetest (<helios-studiekeuzetest>) en de Studieswiper (<helios-studieswiper>) krijgen het attribuut theme="dark" of "light" en wisselt mee als je
 //   op de knop drukt. Zonder dat attribuut volgt de test de instelling van de organisatie in Helios.
 // - Een link naar het platform (inloggen, aanmelden, bestellen) krijgt ?thema=dark of light mee, maar alleen als je zelf
 //   op de knop hebt gedrukt. Het platform neemt die keuze over, ook in je account na het inloggen.
@@ -15,7 +15,7 @@ export default function ThemeBridge() {
     const theme = () => (root.dataset.theme === "dark" ? "dark" : "light");
 
     const syncTests = () => {
-      document.querySelectorAll("helios-studiekeuzetest").forEach((el) => {
+      document.querySelectorAll("helios-studiekeuzetest, helios-studieswiper").forEach((el) => {
         if (el.getAttribute("theme") !== theme()) el.setAttribute("theme", theme());
       });
     };

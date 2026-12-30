@@ -3798,6 +3798,12 @@
     padding: 0 16px;
 }
 
+/* De Studieswiper: de uitslag met de details ernaast gebruikt de breedte van het scherm. */
+.sk-wrap.is-wide {
+    max-width: 1240px;
+    padding: 0;
+}
+
 .sk-sr {
     position: absolute;
     width: 1px;

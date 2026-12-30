@@ -15,6 +15,10 @@ export const HAS_KEY = /^pk_[a-z0-9]+$/i.test(KEY);
 // Adres van de test op deze site. Zonder geldige sleutel gaan de knoppen naar aanmelden in het platform.
 export const STUDIEKEUZETEST_PATH = "/studiekeuzetest";
 
+// De Studieswiper (50 foto's, zonder account) op zijn eigen pagina, met dezelfde sleutel. Helios geeft hem alleen aan
+// deze website (App\Support\PublicSwiper), niet aan de website van een school.
+export const STUDIESWIPER_PATH = HAS_KEY ? "/studieswiper" : SIGNUP_URL;
+
 /** Knop of link naar de gratis Studiekeuzetest. Bewust een gewone link (geen next/link): dan laadt de testpagina vers
  *  en klopt document.referrer, zodat "Test sluiten" weet naar welke pagina terug (zie StudiekeuzetestClose). */
 export default function StudiekeuzetestButton({ className, children }: { className: string; children: ReactNode }) {
@@ -37,6 +41,17 @@ export function StudiekeuzetestEmbed() {
       />
       <StudiekeuzetestClose />
       <Script src={`${APP_URL}/embed/v1/studiekeuzetest.js`} strategy="afterInteractive" />
+    </>
+  );
+}
+
+export function StudieswiperEmbed() {
+  if (!HAS_KEY) return null;
+  return (
+    <>
+      <div id="studieswiper" dangerouslySetInnerHTML={{ __html: `<helios-studieswiper key="${KEY}"></helios-studieswiper>` }} />
+      <StudiekeuzetestClose />
+      <Script src={`${APP_URL}/embed/v1/studieswiper.js`} strategy="afterInteractive" />
     </>
   );
 }

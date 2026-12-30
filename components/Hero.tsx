@@ -1,9 +1,25 @@
 import type { CSSProperties, ReactNode } from "react";
 import HeroVisual from "./HeroVisual";
-import StudiekeuzetestButton from "./StudiekeuzetestButton";
+import StudiekeuzetestButton, { STUDIESWIPER_PATH } from "./StudiekeuzetestButton";
 
-// Drie snelle ingangen onder de knoppen, zonder account: zoeken per school en per sector, en de testen.
+// Vier snelle ingangen onder de knoppen, zonder account: de Studieswiper (direct onder de knop van de gratis
+// studiekeuzetest), zoeken per school en per sector, en de testen.
 const TOOLS: { title: string; body: string; href: string; color: string; bg: string; icon: ReactNode }[] = [
+  {
+    title: "Studieswiper",
+    body: "Swipe door 50 foto’s en zie welke opleidingen passen",
+    href: STUDIESWIPER_PATH,
+    color: "#5A2FE4",
+    bg: "#EDE7FF",
+    icon: (
+      <>
+        <rect x="7" y="3" width="10" height="15" rx="2" />
+        <path d="M4 6v9a2 2 0 0 0 1 1.7" />
+        <path d="M20 6v9a2 2 0 0 1-1 1.7" />
+        <path d="m9 21 3-2 3 2" />
+      </>
+    ),
+  },
   {
     title: "Zoek per school",
     body: "Ontdek opleidingen binnen een organisatie",
